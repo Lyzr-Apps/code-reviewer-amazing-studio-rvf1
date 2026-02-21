@@ -1,0 +1,116 @@
+{
+  "agent_name": "CodeReview AI",
+  "agent_id": "69994bc3f43190cdde8495c3",
+  "description": "An intelligent code review automation agent that analyzes code for bugs, security vulnerabilities, performance issues, and architectural anti-patterns",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "overall_score": "number",
+    "summary": "string",
+    "issues": [
+      {
+        "severity": "string",
+        "category": "string",
+        "title": "string",
+        "description": "string",
+        "location": "string",
+        "suggestion": "string"
+      }
+    ],
+    "severity_counts": {
+      "critical": "number",
+      "high": "number",
+      "medium": "number",
+      "low": "number",
+      "info": "number"
+    },
+    "top_priorities": ["string"],
+    "positive_aspects": ["string"],
+    "language_detected": "string"
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "overall_score": {
+            "type": "number",
+            "description": "Overall code health score from 0-100"
+          },
+          "summary": {
+            "type": "string",
+            "description": "High-level summary of the code review findings"
+          },
+          "issues": {
+            "type": "array",
+            "description": "List of issues found in the code",
+            "items": {
+              "type": "object",
+              "properties": {
+                "severity": {
+                  "type": "string",
+                  "description": "Severity level: critical, high, medium, low, or info"
+                },
+                "category": {
+                  "type": "string",
+                  "description": "Category: bug, security, performance, architecture, or quality"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Brief title of the issue"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Detailed explanation of the issue"
+                },
+                "location": {
+                  "type": "string",
+                  "description": "The line or section of code where the issue was found"
+                },
+                "suggestion": {
+                  "type": "string",
+                  "description": "Recommended fix with code example if applicable"
+                }
+              },
+              "required": ["severity", "category", "title", "description", "location", "suggestion"],
+              "additionalProperties": false
+            }
+          },
+          "severity_counts": {
+            "type": "object",
+            "description": "Count of issues by severity",
+            "properties": {
+              "critical": { "type": "number" },
+              "high": { "type": "number" },
+              "medium": { "type": "number" },
+              "low": { "type": "number" },
+              "info": { "type": "number" }
+            },
+            "required": ["critical", "high", "medium", "low", "info"],
+            "additionalProperties": false
+          },
+          "top_priorities": {
+            "type": "array",
+            "description": "Top 3 priority fixes",
+            "items": { "type": "string" }
+          },
+          "positive_aspects": {
+            "type": "array",
+            "description": "Things done well in the code",
+            "items": { "type": "string" }
+          },
+          "language_detected": {
+            "type": "string",
+            "description": "The programming language detected in the code"
+          }
+        },
+        "required": ["overall_score", "summary", "issues", "severity_counts", "top_priorities", "positive_aspects", "language_detected"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

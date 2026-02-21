@@ -1,0 +1,24 @@
+{
+  "agents": [
+    {
+      "agent_id": "69994bc3f43190cdde8495c3",
+      "name": "CodeReview AI",
+      "description": "An intelligent code review automation agent that analyzes code for bugs, security vulnerabilities, performance issues, and architectural anti-patterns",
+      "role": "Expert Code Reviewer and Security Analyst",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "tools": [],
+        "knowledge_base": false
+      }
+    }
+  ],
+  "workflow_id": null,
+  "schedules": [],
+  "rag_ids": []
+}

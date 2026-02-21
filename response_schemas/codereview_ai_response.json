@@ -1,0 +1,64 @@
+{
+  "agent_name": "CodeReview AI",
+  "agent_id": "69994bc3f43190cdde8495c3",
+  "description": "An intelligent code review automation agent that analyzes code for bugs, security vulnerabilities, performance issues, and architectural anti-patterns",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "overall_score": "number",
+    "summary": "string",
+    "issues": [
+      {
+        "severity": "string",
+        "category": "string",
+        "title": "string",
+        "description": "string",
+        "location": "string",
+        "suggestion": "string"
+      }
+    ],
+    "severity_counts": {
+      "critical": "number",
+      "high": "number",
+      "medium": "number",
+      "low": "number",
+      "info": "number"
+    },
+    "top_priorities": [
+      "string"
+    ],
+    "positive_aspects": [
+      "string"
+    ],
+    "language_detected": "string"
+  },
+  "example_response": {
+    "overall_score": 0,
+    "summary": "High-level summary of the code review findings",
+    "issues": [
+      {
+        "severity": "Severity level: critical, high, medium, low, or info",
+        "category": "Category: bug, security, performance, architecture, or quality",
+        "title": "Brief title of the issue",
+        "description": "Detailed explanation of the issue",
+        "location": "The line or section of code where the issue was found",
+        "suggestion": "Recommended fix with code example if applicable"
+      }
+    ],
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "top_priorities": [
+      "sample string"
+    ],
+    "positive_aspects": [
+      "sample string"
+    ],
+    "language_detected": "The programming language detected in the code"
+  }
+}
